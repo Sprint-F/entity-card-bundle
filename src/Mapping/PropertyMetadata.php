@@ -6,6 +6,8 @@ namespace SprintF\Bundle\EntityCard\Mapping;
 
 use SprintF\Metadata\Mapping\Attribute\MetadataAttribute;
 use SprintF\Metadata\Mapping\PropertyMetadata as PropertyMetadataAbstract;
+use Symfony\Component\Translation\TranslatableMessage;
+use Symfony\Contracts\Translation\TranslatableInterface;
 
 class PropertyMetadata extends PropertyMetadataAbstract
 {
@@ -17,9 +19,9 @@ class PropertyMetadata extends PropertyMetadataAbstract
         return $this->data[$group][$key] ?? $this->data[MetadataAttribute::DEFAULT_GROUP][$key] ?? null;
     }
 
-    public function getLabel(string $group = MetadataAttribute::DEFAULT_GROUP): string
+    public function getLabel(string $group = MetadataAttribute::DEFAULT_GROUP): TranslatableInterface
     {
-        return $this->getDataValue($group, 'row.label') ?? $this->getName();
+        return $this->getDataValue($group, 'row.label') ?? new TranslatableMessage($this->getName());
     }
 
     public function getValueClass(string $group = MetadataAttribute::DEFAULT_GROUP): string
